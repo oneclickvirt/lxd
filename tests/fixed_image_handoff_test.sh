@@ -31,7 +31,7 @@ for scenario in imported cached download_failed import_failed; do
                 *) fail "unexpected runtime command: $*" ;;
             esac
         }
-        wget() { [[ "$scenario" != download_failed ]]; }
+        image_mirror_download_url() { [[ "$scenario" != download_failed ]]; }
         unzip() { printf metadata >lxd.tar.xz; printf rootfs >rootfs.squashfs; }
         chmod() { return 0; }
         create_instance_with_tracking() {
